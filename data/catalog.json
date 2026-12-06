@@ -1,0 +1,1110 @@
+{
+  "categories": [
+    {
+      "id": "ai",
+      "name": "AI engineering",
+      "description": "Agents, evaluations, production AI and frontier research."
+    },
+    {
+      "id": "systems",
+      "name": "Distributed systems",
+      "description": "Correctness, performance, reliability and architecture."
+    },
+    {
+      "id": "company",
+      "name": "Company engineering",
+      "description": "Architecture case studies, migrations and production measurements."
+    },
+    {
+      "id": "leadership",
+      "name": "Technical leadership",
+      "description": "Technical direction, influence and Staff+ engineering."
+    },
+    {
+      "id": "strategy",
+      "name": "Product & strategy",
+      "description": "Startups, product development, markets and distribution."
+    },
+    {
+      "id": "thinking",
+      "name": "Systems thinking",
+      "description": "Mental models, learning and decision-making."
+    },
+    {
+      "id": "security",
+      "name": "Security & detection",
+      "description": "Security research, verification and threat detection."
+    }
+  ],
+  "sources": [
+    {
+      "id": "anthropic",
+      "name": "Anthropic Engineering",
+      "category": "ai",
+      "rank": 1,
+      "url": "https://www.anthropic.com/engineering",
+      "strength": "Agents, harnesses and evaluations"
+    },
+    {
+      "id": "simon",
+      "name": "Simon Willison",
+      "category": "ai",
+      "rank": 2,
+      "url": "https://simonwillison.net/",
+      "strength": "Experimental AI engineering"
+    },
+    {
+      "id": "hamel",
+      "name": "Hamel Husain",
+      "category": "ai",
+      "rank": 3,
+      "url": "https://hamel.dev/",
+      "strength": "Evaluation-driven development"
+    },
+    {
+      "id": "chip",
+      "name": "Chip Huyen",
+      "category": "ai",
+      "rank": 4,
+      "url": "https://huyenchip.com/blog/",
+      "strength": "AI systems architecture"
+    },
+    {
+      "id": "lillog",
+      "name": "Lil’Log",
+      "category": "ai",
+      "rank": 5,
+      "url": "https://lilianweng.github.io/",
+      "strength": "Research-level understanding"
+    },
+    {
+      "id": "eugene",
+      "name": "Eugene Yan",
+      "category": "ai",
+      "rank": 6,
+      "url": "https://eugeneyan.com/",
+      "strength": "Production AI and evaluations"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI Research",
+      "category": "ai",
+      "rank": 7,
+      "url": "https://openai.com/research/",
+      "strength": "Frontier AI and capabilities"
+    },
+    {
+      "id": "shreya",
+      "name": "Shreya Shankar",
+      "category": "ai",
+      "rank": 8,
+      "url": "https://www.sh-reya.com/blog/",
+      "strength": "AI reliability and data systems"
+    },
+    {
+      "id": "latent",
+      "name": "Latent Space",
+      "category": "ai",
+      "rank": 9,
+      "url": "https://www.latent.space/",
+      "strength": "AI engineering ecosystem"
+    },
+    {
+      "id": "aheadofai",
+      "name": "Ahead of AI",
+      "category": "ai",
+      "rank": 10,
+      "url": "https://magazine.sebastianraschka.com/",
+      "strength": "LLM internals and implementation"
+    },
+    {
+      "id": "interconnects",
+      "name": "Interconnects",
+      "category": "ai",
+      "rank": 11,
+      "url": "https://www.interconnects.ai/",
+      "strength": "Model training and post-training"
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "category": "ai",
+      "rank": 12,
+      "url": "https://huggingface.co/blog",
+      "strength": "Open-source AI implementations"
+    },
+    {
+      "id": "deepmind",
+      "name": "Google DeepMind",
+      "category": "ai",
+      "rank": 13,
+      "url": "https://deepmind.google/discover/blog/",
+      "strength": "Frontier research"
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA Technical Blog",
+      "category": "ai",
+      "rank": 14,
+      "url": "https://developer.nvidia.com/blog/",
+      "strength": "AI infrastructure and inference"
+    },
+    {
+      "id": "circuits",
+      "name": "Transformer Circuits",
+      "category": "ai",
+      "rank": 15,
+      "url": "https://transformer-circuits.pub/",
+      "strength": "Mechanistic interpretability"
+    },
+    {
+      "id": "builders",
+      "name": "Amazon Builders’ Library",
+      "category": "systems",
+      "rank": 1,
+      "url": "https://aws.amazon.com/builders-library/",
+      "strength": "Production engineering and reliability"
+    },
+    {
+      "id": "brooker",
+      "name": "Marc Brooker",
+      "category": "systems",
+      "rank": 2,
+      "url": "https://brooker.co.za/blog/",
+      "strength": "Distributed systems and correctness"
+    },
+    {
+      "id": "kleppmann",
+      "name": "Martin Kleppmann",
+      "category": "systems",
+      "rank": 3,
+      "url": "https://martin.kleppmann.com/archive.html",
+      "strength": "Data systems, consistency and CRDTs"
+    },
+    {
+      "id": "fowler",
+      "name": "Martin Fowler",
+      "category": "systems",
+      "rank": 4,
+      "url": "https://martinfowler.com/",
+      "strength": "Architecture and software design"
+    },
+    {
+      "id": "danluu",
+      "name": "Dan Luu",
+      "category": "systems",
+      "rank": 5,
+      "url": "https://danluu.com/",
+      "strength": "Empirical engineering and testing assumptions"
+    },
+    {
+      "id": "jepsen",
+      "name": "Jepsen",
+      "category": "systems",
+      "rank": 6,
+      "url": "https://jepsen.io/analyses",
+      "strength": "Distributed systems verification"
+    },
+    {
+      "id": "murat",
+      "name": "Murat Demirbas",
+      "category": "systems",
+      "rank": 7,
+      "url": "https://muratbuffalo.blogspot.com/",
+      "strength": "Distributed systems research papers"
+    },
+    {
+      "id": "vanlightly",
+      "name": "Jack Vanlightly",
+      "category": "systems",
+      "rank": 8,
+      "url": "https://jack-vanlightly.com/",
+      "strength": "Streaming, storage and consensus"
+    },
+    {
+      "id": "gregg",
+      "name": "Brendan Gregg",
+      "category": "systems",
+      "rank": 9,
+      "url": "https://www.brendangregg.com/blog/",
+      "strength": "Performance engineering"
+    },
+    {
+      "id": "morningpaper",
+      "name": "The Morning Paper",
+      "category": "systems",
+      "rank": 10,
+      "url": "https://blog.acolyer.org/",
+      "strength": "Computer science research archive"
+    },
+    {
+      "id": "tigerbeetle",
+      "name": "TigerBeetle",
+      "category": "systems",
+      "rank": 11,
+      "url": "https://tigerbeetle.com/blog/",
+      "strength": "Correctness and deterministic testing"
+    },
+    {
+      "id": "phileaton",
+      "name": "Phil Eaton",
+      "category": "systems",
+      "rank": 12,
+      "url": "https://notes.eatonphil.com/",
+      "strength": "Databases and systems internals"
+    },
+    {
+      "id": "julia",
+      "name": "Julia Evans",
+      "category": "systems",
+      "rank": 13,
+      "url": "https://jvns.ca/",
+      "strength": "Deep technical mental models"
+    },
+    {
+      "id": "arpit",
+      "name": "Arpit Bhayani",
+      "category": "systems",
+      "rank": 14,
+      "url": "https://arpitbhayani.me/blogs/",
+      "strength": "Systems and database internals"
+    },
+    {
+      "id": "atd",
+      "name": "All Things Distributed",
+      "category": "systems",
+      "rank": 15,
+      "url": "https://www.allthingsdistributed.com/",
+      "strength": "Large-scale architecture"
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "category": "company",
+      "rank": 1,
+      "url": "https://blog.cloudflare.com/",
+      "strength": "Networking, security and performance"
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "category": "company",
+      "rank": 2,
+      "url": "https://netflixtechblog.com/",
+      "strength": "Resilience and distributed systems"
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "category": "company",
+      "rank": 3,
+      "url": "https://stripe.com/blog/engineering",
+      "strength": "APIs, correctness and financial infrastructure"
+    },
+    {
+      "id": "meta",
+      "name": "Meta Engineering",
+      "category": "company",
+      "rank": 4,
+      "url": "https://engineering.fb.com/",
+      "strength": "Infrastructure at extreme scale"
+    },
+    {
+      "id": "uber",
+      "name": "Uber Engineering",
+      "category": "company",
+      "rank": 5,
+      "url": "https://www.uber.com/blog/engineering/",
+      "strength": "Microservices and real-time systems"
+    },
+    {
+      "id": "databricks",
+      "name": "Databricks",
+      "category": "company",
+      "rank": 6,
+      "url": "https://www.databricks.com/blog",
+      "strength": "Data infrastructure and AI"
+    },
+    {
+      "id": "googleresearch",
+      "name": "Google Research",
+      "category": "company",
+      "rank": 7,
+      "url": "https://research.google/blog/",
+      "strength": "Applied computer science"
+    },
+    {
+      "id": "discord",
+      "name": "Discord Engineering",
+      "category": "company",
+      "rank": 8,
+      "url": "https://discord.com/category/engineering",
+      "strength": "Database scaling and migrations"
+    },
+    {
+      "id": "github",
+      "name": "GitHub Engineering",
+      "category": "company",
+      "rank": 9,
+      "url": "https://github.blog/engineering/",
+      "strength": "Developer infrastructure"
+    },
+    {
+      "id": "temporal",
+      "name": "Temporal",
+      "category": "company",
+      "rank": 10,
+      "url": "https://temporal.io/blog",
+      "strength": "Durable execution and workflows"
+    },
+    {
+      "id": "confluent",
+      "name": "Confluent",
+      "category": "company",
+      "rank": 11,
+      "url": "https://www.confluent.io/blog/",
+      "strength": "Event-driven architecture"
+    },
+    {
+      "id": "slack",
+      "name": "Slack Engineering",
+      "category": "company",
+      "rank": 12,
+      "url": "https://slack.engineering/",
+      "strength": "Messaging and distributed infrastructure"
+    },
+    {
+      "id": "dropbox",
+      "name": "Dropbox Tech",
+      "category": "company",
+      "rank": 13,
+      "url": "https://dropbox.tech/",
+      "strength": "Storage and synchronization"
+    },
+    {
+      "id": "airbnb",
+      "name": "Airbnb Engineering",
+      "category": "company",
+      "rank": 14,
+      "url": "https://medium.com/airbnb-engineering",
+      "strength": "Data, ML and experimentation"
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify Engineering",
+      "category": "company",
+      "rank": 15,
+      "url": "https://engineering.atspotify.com/",
+      "strength": "Developer productivity and platforms"
+    },
+    {
+      "id": "larson",
+      "name": "Will Larson",
+      "category": "leadership",
+      "rank": 1,
+      "url": "https://lethain.com/",
+      "strength": "Engineering strategy and leadership"
+    },
+    {
+      "id": "staffeng",
+      "name": "StaffEng",
+      "category": "leadership",
+      "rank": 2,
+      "url": "https://staffeng.com/",
+      "strength": "Staff+ engineering operating models"
+    },
+    {
+      "id": "charity",
+      "name": "Charity Majors",
+      "category": "leadership",
+      "rank": 3,
+      "url": "https://charity.wtf/",
+      "strength": "Ownership, observability and engineering culture"
+    },
+    {
+      "id": "pragmatic",
+      "name": "The Pragmatic Engineer",
+      "category": "leadership",
+      "rank": 4,
+      "url": "https://newsletter.pragmaticengineer.com/",
+      "strength": "Industry practices and career strategy"
+    },
+    {
+      "id": "camille",
+      "name": "Camille Fournier",
+      "category": "leadership",
+      "rank": 5,
+      "url": "https://skamille.medium.com/",
+      "strength": "Technical management"
+    },
+    {
+      "id": "tanya",
+      "name": "Tanya Reilly",
+      "category": "leadership",
+      "rank": 6,
+      "url": "https://noidea.dog/",
+      "strength": "Influence and invisible engineering work"
+    },
+    {
+      "id": "leaddev",
+      "name": "LeadDev",
+      "category": "leadership",
+      "rank": 7,
+      "url": "https://leaddev.com/",
+      "strength": "Technical leadership case studies"
+    },
+    {
+      "id": "cutler",
+      "name": "John Cutler",
+      "category": "leadership",
+      "rank": 8,
+      "url": "https://cutlefish.substack.com/",
+      "strength": "Organizational systems and product thinking"
+    },
+    {
+      "id": "rands",
+      "name": "Rands in Repose",
+      "category": "leadership",
+      "rank": 9,
+      "url": "https://randsinrepose.com/",
+      "strength": "Engineering organizations"
+    },
+    {
+      "id": "engmanager",
+      "name": "The Engineering Manager",
+      "category": "leadership",
+      "rank": 10,
+      "url": "https://www.theengineeringmanager.com/",
+      "strength": "Management execution"
+    },
+    {
+      "id": "lara",
+      "name": "Lara Hogan",
+      "category": "leadership",
+      "rank": 11,
+      "url": "https://larahogan.me/blog/",
+      "strength": "Communication and sponsorship"
+    },
+    {
+      "id": "joel",
+      "name": "Joel on Software",
+      "category": "leadership",
+      "rank": 12,
+      "url": "https://www.joelonsoftware.com/",
+      "strength": "Software business and teams"
+    },
+    {
+      "id": "graham",
+      "name": "Paul Graham",
+      "category": "strategy",
+      "rank": 1,
+      "url": "https://www.paulgraham.com/articles.html",
+      "strength": "First-principles startup thinking"
+    },
+    {
+      "id": "stratechery",
+      "name": "Stratechery",
+      "category": "strategy",
+      "rank": 2,
+      "url": "https://stratechery.com/",
+      "strength": "Technology strategy and business models"
+    },
+    {
+      "id": "firstround",
+      "name": "First Round Review",
+      "category": "strategy",
+      "rank": 3,
+      "url": "https://review.firstround.com/",
+      "strength": "Practical founder and operator playbooks"
+    },
+    {
+      "id": "lenny",
+      "name": "Lenny’s Newsletter",
+      "category": "strategy",
+      "rank": 4,
+      "url": "https://www.lennysnewsletter.com/",
+      "strength": "Product, distribution and growth"
+    },
+    {
+      "id": "yc",
+      "name": "Y Combinator Library",
+      "category": "strategy",
+      "rank": 5,
+      "url": "https://www.ycombinator.com/library",
+      "strength": "Startup execution"
+    },
+    {
+      "id": "a16z",
+      "name": "a16z",
+      "category": "strategy",
+      "rank": 6,
+      "url": "https://a16z.com/",
+      "strength": "Markets and technology shifts"
+    },
+    {
+      "id": "nfx",
+      "name": "NFX",
+      "category": "strategy",
+      "rank": 7,
+      "url": "https://www.nfx.com/essays",
+      "strength": "Network effects and defensibility"
+    },
+    {
+      "id": "svpg",
+      "name": "Silicon Valley Product Group",
+      "category": "strategy",
+      "rank": 8,
+      "url": "https://www.svpg.com/articles/",
+      "strength": "Product strategy"
+    },
+    {
+      "id": "andrew",
+      "name": "Andrew Chen",
+      "category": "strategy",
+      "rank": 9,
+      "url": "https://andrewchen.com/",
+      "strength": "Growth and marketplaces"
+    },
+    {
+      "id": "bessemer",
+      "name": "Bessemer Atlas",
+      "category": "strategy",
+      "rank": 10,
+      "url": "https://www.bvp.com/atlas",
+      "strength": "SaaS economics and scaling"
+    },
+    {
+      "id": "reforge",
+      "name": "Reforge",
+      "category": "strategy",
+      "rank": 11,
+      "url": "https://www.reforge.com/blog",
+      "strength": "Growth and product frameworks"
+    },
+    {
+      "id": "seth",
+      "name": "Seth Godin",
+      "category": "strategy",
+      "rank": 12,
+      "url": "https://seths.blog/",
+      "strength": "Positioning and marketing"
+    },
+    {
+      "id": "blank",
+      "name": "Steve Blank",
+      "category": "strategy",
+      "rank": 13,
+      "url": "https://steveblank.com/",
+      "strength": "Customer development"
+    },
+    {
+      "id": "balfour",
+      "name": "Brian Balfour",
+      "category": "strategy",
+      "rank": 14,
+      "url": "https://brianbalfour.com/essays",
+      "strength": "Growth systems"
+    },
+    {
+      "id": "saastr",
+      "name": "SaaStr",
+      "category": "strategy",
+      "rank": 15,
+      "url": "https://www.saastr.com/",
+      "strength": "B2B SaaS execution"
+    },
+    {
+      "id": "meadows",
+      "name": "Donella Meadows",
+      "category": "thinking",
+      "rank": 1,
+      "url": "https://donellameadows.org/archives/",
+      "strength": "Systems thinking and leverage points"
+    },
+    {
+      "id": "farnam",
+      "name": "Farnam Street",
+      "category": "thinking",
+      "rank": 2,
+      "url": "https://fs.blog/",
+      "strength": "Mental models and decision-making"
+    },
+    {
+      "id": "nielsen",
+      "name": "Michael Nielsen",
+      "category": "thinking",
+      "rank": 3,
+      "url": "https://michaelnielsen.org/",
+      "strength": "Knowledge systems and intellectual tools"
+    },
+    {
+      "id": "gwern",
+      "name": "Gwern",
+      "category": "thinking",
+      "rank": 4,
+      "url": "https://gwern.net/",
+      "strength": "Empirical reasoning and deep research"
+    },
+    {
+      "id": "lesswrong",
+      "name": "LessWrong",
+      "category": "thinking",
+      "rank": 5,
+      "url": "https://www.lesswrong.com/",
+      "strength": "Rationality and epistemology"
+    },
+    {
+      "id": "matuschak",
+      "name": "Andy Matuschak",
+      "category": "thinking",
+      "rank": 6,
+      "url": "https://notes.andymatuschak.org/",
+      "strength": "Learning and knowledge architecture"
+    },
+    {
+      "id": "ness",
+      "name": "Ness Labs",
+      "category": "thinking",
+      "rank": 7,
+      "url": "https://nesslabs.com/",
+      "strength": "Metacognition and experimentation"
+    },
+    {
+      "id": "clear",
+      "name": "James Clear",
+      "category": "thinking",
+      "rank": 8,
+      "url": "https://jamesclear.com/articles",
+      "strength": "Behavioral systems and habits"
+    },
+    {
+      "id": "young",
+      "name": "Scott H Young",
+      "category": "thinking",
+      "rank": 9,
+      "url": "https://www.scotthyoung.com/blog/",
+      "strength": "Learning science"
+    },
+    {
+      "id": "waitbutwhy",
+      "name": "Wait But Why",
+      "category": "thinking",
+      "rank": 10,
+      "url": "https://waitbutwhy.com/",
+      "strength": "Explanations of complex ideas"
+    },
+    {
+      "id": "marginalian",
+      "name": "The Marginalian",
+      "category": "thinking",
+      "rank": 11,
+      "url": "https://www.themarginalian.org/",
+      "strength": "Interdisciplinary thinking"
+    },
+    {
+      "id": "bias",
+      "name": "Overcoming Bias",
+      "category": "thinking",
+      "rank": 12,
+      "url": "https://www.overcomingbias.com/",
+      "strength": "Incentives and behavioral economics"
+    },
+    {
+      "id": "marginalrevolution",
+      "name": "Marginal Revolution",
+      "category": "thinking",
+      "rank": 13,
+      "url": "https://marginalrevolution.com/",
+      "strength": "Economic reasoning"
+    },
+    {
+      "id": "newport",
+      "name": "Cal Newport",
+      "category": "thinking",
+      "rank": 14,
+      "url": "https://calnewport.com/blog/",
+      "strength": "Attention and knowledge work"
+    },
+    {
+      "id": "distill",
+      "name": "Distill",
+      "category": "thinking",
+      "rank": 15,
+      "url": "https://distill.pub/",
+      "strength": "Visual reasoning and scientific explanation"
+    },
+    {
+      "id": "projectzero",
+      "name": "Google Project Zero",
+      "category": "security",
+      "rank": 1,
+      "url": "https://projectzero.google/",
+      "strength": "Vulnerability research methodology"
+    },
+    {
+      "id": "trailofbits",
+      "name": "Trail of Bits",
+      "category": "security",
+      "rank": 2,
+      "url": "https://blog.trailofbits.com/",
+      "strength": "Security research and verification"
+    },
+    {
+      "id": "specterops",
+      "name": "SpecterOps",
+      "category": "security",
+      "rank": 3,
+      "url": "https://specterops.io/blog/",
+      "strength": "Detection and adversarial research"
+    },
+    {
+      "id": "elastic",
+      "name": "Elastic Security Labs",
+      "category": "security",
+      "rank": 4,
+      "url": "https://www.elastic.co/security-labs",
+      "strength": "Detection engineering"
+    },
+    {
+      "id": "portswigger",
+      "name": "PortSwigger Research",
+      "category": "security",
+      "rank": 5,
+      "url": "https://portswigger.net/research",
+      "strength": "Web security research"
+    },
+    {
+      "id": "redcanary",
+      "name": "Red Canary",
+      "category": "security",
+      "rank": 6,
+      "url": "https://redcanary.com/blog/",
+      "strength": "Threat detection"
+    },
+    {
+      "id": "googlethreat",
+      "name": "Google Cloud Threat Intelligence",
+      "category": "security",
+      "rank": 7,
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence",
+      "strength": "Threat intelligence"
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft Security",
+      "category": "security",
+      "rank": 8,
+      "url": "https://www.microsoft.com/en-us/security/blog/",
+      "strength": "Enterprise threat research"
+    },
+    {
+      "id": "ncc",
+      "name": "NCC Group Research",
+      "category": "security",
+      "rank": 9,
+      "url": "https://www.nccgroup.com/research/",
+      "strength": "Applied security research"
+    },
+    {
+      "id": "schneier",
+      "name": "Schneier on Security",
+      "category": "security",
+      "rank": 10,
+      "url": "https://www.schneier.com/",
+      "strength": "Security strategy and systems thinking"
+    },
+    {
+      "id": "crypto",
+      "name": "Cryptographic Engineering",
+      "category": "security",
+      "rank": 11,
+      "url": "https://blog.cryptographyengineering.com/",
+      "strength": "Cryptography and security architecture"
+    },
+    {
+      "id": "unit42",
+      "name": "Unit 42",
+      "category": "security",
+      "rank": 12,
+      "url": "https://unit42.paloaltonetworks.com/",
+      "strength": "Threat analysis"
+    }
+  ],
+  "master": [
+    {
+      "id": "anthropic",
+      "score": 98
+    },
+    {
+      "id": "simon",
+      "score": 97
+    },
+    {
+      "id": "brooker",
+      "score": 97
+    },
+    {
+      "id": "larson",
+      "score": 96
+    },
+    {
+      "id": "builders",
+      "score": 96
+    },
+    {
+      "id": "hamel",
+      "score": 95
+    },
+    {
+      "id": "kleppmann",
+      "score": 95
+    },
+    {
+      "id": "graham",
+      "score": 95
+    },
+    {
+      "id": "lillog",
+      "score": 94
+    },
+    {
+      "id": "chip",
+      "score": 94
+    },
+    {
+      "id": "meadows",
+      "score": 94
+    },
+    {
+      "id": "danluu",
+      "score": 93
+    },
+    {
+      "id": "staffeng",
+      "score": 93
+    },
+    {
+      "id": "eugene",
+      "score": 93
+    },
+    {
+      "id": "stratechery",
+      "score": 92
+    },
+    {
+      "id": "cloudflare",
+      "score": 92
+    },
+    {
+      "id": "fowler",
+      "score": 92
+    },
+    {
+      "id": "charity",
+      "score": 92
+    },
+    {
+      "id": "jepsen",
+      "score": 91
+    },
+    {
+      "id": "tanya",
+      "score": 91
+    },
+    {
+      "id": "firstround",
+      "score": 91
+    },
+    {
+      "id": "projectzero",
+      "score": 91
+    },
+    {
+      "id": "stripe",
+      "score": 90
+    },
+    {
+      "id": "gwern",
+      "score": 90
+    },
+    {
+      "id": "nielsen",
+      "score": 90
+    },
+    {
+      "id": "distill",
+      "score": 90
+    },
+    {
+      "id": "shreya",
+      "score": 89
+    },
+    {
+      "id": "trailofbits",
+      "score": 89
+    },
+    {
+      "id": "netflix",
+      "score": 89
+    },
+    {
+      "id": "pragmatic",
+      "score": 89
+    }
+  ],
+  "portfolio": [
+    {
+      "category": "ai",
+      "share": 40,
+      "sources": [
+        "anthropic",
+        "simon",
+        "hamel",
+        "lillog"
+      ]
+    },
+    {
+      "category": "systems",
+      "share": 25,
+      "sources": [
+        "brooker",
+        "builders",
+        "kleppmann"
+      ]
+    },
+    {
+      "category": "leadership",
+      "share": 15,
+      "sources": [
+        "larson",
+        "staffeng"
+      ]
+    },
+    {
+      "category": "strategy",
+      "share": 10,
+      "sources": [
+        "graham",
+        "stratechery"
+      ]
+    },
+    {
+      "category": "thinking",
+      "share": 10,
+      "sources": [
+        "meadows"
+      ]
+    }
+  ],
+  "methodology": [
+    {
+      "label": "Technical and intellectual depth",
+      "weight": 25
+    },
+    {
+      "label": "Practical applicability",
+      "weight": 25
+    },
+    {
+      "label": "Originality of insights",
+      "weight": 15
+    },
+    {
+      "label": "Evidence and empirical rigor",
+      "weight": 15
+    },
+    {
+      "label": "Long-term compounding value",
+      "weight": 15
+    },
+    {
+      "label": "Signal-to-noise ratio",
+      "weight": 5
+    }
+  ],
+  "discovery": [
+    {
+      "name": "Engineering Blogs on GitHub",
+      "url": "https://github.com/kilimchoi/engineering-blogs",
+      "strength": "Engineering blog directory"
+    },
+    {
+      "name": "Hacker News",
+      "url": "https://news.ycombinator.com/",
+      "strength": "Emerging technical writing"
+    },
+    {
+      "name": "Lobsters",
+      "url": "https://lobste.rs/",
+      "strength": "Focused technical discussions"
+    },
+    {
+      "name": "Awesome AI Engineering Blogs",
+      "url": "https://github.com/alexisdufresne/aiweekly-awesome-ai-eng-blogs",
+      "strength": "AI blog directory and OPML feeds"
+    },
+    {
+      "name": "Awesome Agentic Engineering",
+      "url": "https://github.com/fatihkc/awesome-agentic-engineering",
+      "strength": "Agent engineering resources"
+    },
+    {
+      "name": "Engreads",
+      "url": "https://engreads.com/",
+      "strength": "Engineering leadership writers"
+    },
+    {
+      "name": "BlogrXiv",
+      "url": "https://openenvision.org/BlogrXiv/",
+      "strength": "Research-oriented AI writing"
+    },
+    {
+      "name": "Papers We Love",
+      "url": "https://paperswelove.org/",
+      "strength": "Foundational computer science research"
+    }
+  ],
+  "clusters": [
+    {
+      "title": "AI engineering",
+      "description": "Architecture, implementation, verification and the underlying research.",
+      "sources": [
+        "anthropic",
+        "simon",
+        "hamel",
+        "lillog"
+      ]
+    },
+    {
+      "title": "Systems and agents",
+      "description": "Marc Brooker connects distributed-system correctness and agent infrastructure.",
+      "sources": [
+        "brooker"
+      ]
+    },
+    {
+      "title": "Staff+ engineering",
+      "description": "Technical strategy, operating models, influence and ownership.",
+      "sources": [
+        "larson",
+        "staffeng",
+        "tanya",
+        "charity"
+      ]
+    },
+    {
+      "title": "Product and strategy",
+      "description": "Opportunity discovery, market structure, execution and distribution.",
+      "sources": [
+        "graham",
+        "stratechery",
+        "firstround",
+        "lenny"
+      ]
+    }
+  ],
+  "startingArticle": {
+    "title": "Leverage Points: Places to Intervene in a System",
+    "url": "https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/"
+  }
+}

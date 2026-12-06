@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An editorial index of engineering, research, leadership and strategy blogs.">
+  <title>High-Signal Blogs</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="masthead wrap">
+    <a class="brand" href="./">High-Signal Blogs</a>
+    <nav aria-label="Sections">
+      <a href="#index">Index</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#digest">Digest</a>
+      <a href="#methodology">Methodology</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>High-Signal<br>Blogs<span>.</span></h1>
+      <p>A ranked reading index for engineers who want to build better systems, lead technical work and turn what they read into experiments.</p>
+    </div>
+    <section id="index">
+      <div class="section-head">
+        <h2>Reading index</h2>
+        <p id="count" aria-live="polite"></p>
+      </div>
+      <div class="filters">
+        <label>Search <input id="search" type="search" placeholder="Source or topic"></label>
+        <label>Category <select id="category"><option value="">All categories</option></select></label>
+        <label>Show <select id="view">
+          <option value="15">Top 15</option>
+          <option value="30">Top 30</option>
+          <option value="all">Full directory</option>
+        </select></label>
+      </div>
+      <p class="load-status" id="load-status" role="status">Loading the index…</p>
+      <div id="results"></div>
+      <noscript>Enable JavaScript to filter the reading index.</noscript>
+    </section>
+    <section id="portfolio">
+      <div class="section-head"><h2>The 80/20 portfolio</h2></div>
+      <p>Start with 12 sources. The percentages show the suggested share of reading time.</p>
+      <div id="allocation" class="allocation"></div>
+      <div id="clusters" class="cards"></div>
+    </section>
+    <section id="digest">
+      <div class="section-head"><h2>Latest digest</h2></div>
+      <p id="digest-status" role="status">Loading the feed snapshot…</p>
+      <ol class="digest-list" id="articles"></ol>
+      <details id="feed-errors" hidden><summary>Feed warnings</summary><ul></ul></details>
+    </section>
+    <section id="methodology">
+      <div class="section-head"><h2>Ranking methodology</h2></div>
+      <p>Rankings reflect editorial judgment. An excellent archive can rank highly even if it rarely publishes.</p>
+      <dl id="weights"></dl>
+      <p class="muted">The original brief supplied ranks 1–15 and their scores. Ranks 16–30 are an editorial extension. Scores express judgment across the criteria above. The catalog has not been audited article by article.</p>
+    </section>
+    <section id="discovery">
+      <div class="section-head"><h2>Find more sources</h2></div>
+      <ol id="discovery-list"></ol>
+    </section>
+    <section id="workflow">
+      <div class="section-head"><h2>Read, test, share</h2></div>
+      <p id="starting-article"></p>
+      <ol>
+        <li>Record the insight and why it changes your thinking.</li>
+        <li>Capture the evidence, assumptions and limitations.</li>
+        <li>Identify where you can apply it and what you could reproduce or improve.</li>
+        <li>Turn promising results into an experiment, technical article or talk.</li>
+      </ol>
+    </section>
+  </main>
+  <footer class="wrap"><a href="https://github.com/archit15singh/high-signal-blogs">View the repository ↗</a></footer>
+</body>
+</html>

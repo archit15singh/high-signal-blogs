@@ -1,0 +1,12 @@
+{
+  "anthropic": "https://conoro.github.io/anthropic-engineering-rss-feed/anthropic_engineering_rss.xml",
+  "simon": "https://simonwillison.net/atom/everything/",
+  "hamel": "https://hamel.dev/index.xml",
+  "lillog": "https://lilianweng.github.io/index.xml",
+  "brooker": "https://brooker.co.za/blog/atom.xml",
+  "kleppmann": "https://feeds.feedburner.com/martinkl?format=xml",
+  "larson": "https://lethain.com/feeds.xml",
+  "staffeng": "https://staffeng.com/index.xml",
+  "stratechery": "https://stratechery.com/feed/",
+  "meadows": "https://donellameadows.org/feed/"
+}
