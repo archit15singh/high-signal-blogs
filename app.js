@@ -157,11 +157,100 @@ function renderDigest(digest) {
   }
 }
 
-readJson('data/catalog.json').then(renderCatalog).catch(() => {
+function renderArticleIndex(snapshot, catalog, pilot = false) {
+  const category = byId('article-category');
+  const search = byId('article-search');
+  const windowControl = byId('article-window');
+  const more = byId('more-articles');
+  const coverage = byId('article-coverage');
+  const categories = new Map(catalog.categories.map(({id, name}) => [id, name]));
+  const start = Date.parse(snapshot.generated_at) - 7 * 24 * 60 * 60 * 1000;
+  let limit = 25;
+
+  byId('article-filters').hidden = false;
+  coverage.hidden = false;
+  const checked = snapshot.coverage.filter((entry) => entry.checked || entry.failed).length;
+  const date = snapshot.generated_at.slice(0, 10);
+  byId('article-index-status').textContent =
+    `${pilot ? 'Pilot snapshot. ' : ''}${snapshot.articles.length} ranked articles. ${checked} of ${snapshot.coverage.length} publications checked by ${date} UTC.`;
+  for (const [id, name] of categories) category.add(new Option(name, id));
+  coverage.querySelector('ul').replaceChildren(...snapshot.coverage.map((entry) =>
+    make('li', `${entry.source} · ${entry.discovered} articles found · ${entry.scored} ranked · ${entry.queued} URLs queued · ${entry.failed} unavailable`)));
+
+  function render() {
+    const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const items = snapshot.articles.filter((article) => {
+      const text = [article.title, article.rationale, article.source, ...article.publications.map(({name}) => name),
+        ...article.categories.map((id) => categories.get(id))].join(' ').toLowerCase();
+      return (!category.value || article.categories.includes(category.value))
+        && (!windowControl.value || Date.parse(article.discovered) >= start)
+        && terms.every((term) => text.includes(term));
+    });
+    byId('article-count').textContent = `${items.length} matches`;
+    const list = byId('ranked-articles');
+    list.replaceChildren();
+    for (const [index, article] of items.slice(0, limit).entries()) {
+      const item = make('li', '', 'ranked-article');
+      const rank = make('span', String(index + 1).padStart(2, '0'), 'rank');
+      rank.setAttribute('aria-hidden', 'true');
+      const main = make('div');
+      main.append(link(article.title, article.url), make('p', [
+        article.source, article.published, ...article.categories.map((id) => categories.get(id)),
+      ].filter(Boolean).join(' · '), 'muted'), make('p', article.rationale));
+      const details = make('details');
+      details.append(make('summary', 'Evidence and application'),
+        make('p', article.evidence), make('p', article.application));
+      if (article.publications.length > 1) {
+        const links = make('ul', '', 'source-links');
+        for (const publication of article.publications) {
+          const entry = make('li');
+          entry.append(link(publication.name, publication.url));
+          links.append(entry);
+        }
+        details.append(links);
+      }
+      main.append(details);
+      const score = make('span', String(article.score), 'score');
+      score.setAttribute('aria-label', `${article.score} out of 100`);
+      item.append(rank, main, score);
+      list.append(item);
+    }
+    if (!items.length) {
+      const empty = make('li', 'No scored articles match these filters.', 'empty-articles');
+      list.append(empty);
+    }
+    more.hidden = items.length <= limit;
+  }
+
+  for (const field of [search, category, windowControl]) {
+    field.addEventListener(field === search ? 'input' : 'change', () => {
+      limit = 25;
+      render();
+    });
+  }
+  more.addEventListener('click', () => {
+    limit += 25;
+    render();
+  });
+  render();
+}
+
+const catalogRequest = readJson('data/catalog.json');
+catalogRequest.then(renderCatalog).catch(() => {
   byId('load-status').textContent = 'Could not load the catalog. Serve this directory over HTTP and try again.';
 });
 
 readJson('data/digest.json').then(renderDigest).catch(() => {
   const command = make('code', 'python3 scripts/digest.py');
   byId('digest-status').replaceChildren('Generate a feed snapshot with ', command, ' and reload this page.');
+});
+
+const snapshotRequest = readJson('data/article-index.json')
+  .then((snapshot) => ({snapshot, pilot: false}))
+  .catch(() => readJson('data/article-pilot.json').then((snapshot) => ({snapshot, pilot: true})));
+
+Promise.all([catalogRequest, snapshotRequest]).then(([catalog, {snapshot, pilot}]) => {
+  renderArticleIndex(snapshot, catalog, pilot);
+}).catch(() => {
+  byId('article-index-status').textContent = 'The article snapshot is unavailable. See the repository for index commands.';
 });

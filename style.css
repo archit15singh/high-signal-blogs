@@ -71,3 +71,16 @@ footer { padding-block: 1.2rem 3rem; border-top: 1px solid var(--line); }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
 }
+
+[hidden] { display: none !important; }
+.ranked-article { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) 3rem; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.ranked-article > div > a { font-size: 1.24rem; font-weight: bold; }
+.ranked-article p { margin: .15rem 0 .6rem; }
+.ranked-article details, #article-coverage { font-size: .95rem; }
+summary { cursor: pointer; }
+#article-coverage { margin-top: 1rem; }
+#more-articles { border: 1px solid var(--green); background: transparent; color: var(--green); font: inherit; padding: .4rem .85rem; margin-top: .85rem; cursor: pointer; }
+.empty-articles { list-style: none; }
+@media (max-width: 650px) {
+  .ranked-article { grid-template-columns: 1.65rem minmax(0, 1fr) 2.5rem; gap: .55rem; }
+}
