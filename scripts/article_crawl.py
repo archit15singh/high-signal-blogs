@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import gzip
 import io
 import ipaddress
+import json
 import re
 import socket
 from threading import Lock
@@ -20,7 +21,8 @@ from lxml import etree, html
 import trafilatura
 
 from scripts import article_store as store
-from scripts.digest import MAX_BYTES, canonical_url, timestamp
+from scripts.article_metadata import Metadata, record_metadata
+from scripts.digest import MAX_BYTES, canonical_url, clean_text, timestamp
 
 AGENT = "HighSignalBlogs/2.0"
 WEEK = 7 * 24 * 3600
@@ -49,6 +51,7 @@ class Page:
     etag: str | None = None
     modified: str | None = None
     dates: dict = field(default_factory=dict)
+    metadata: dict = field(default_factory=dict)
 
 
 def hostname(url):
@@ -159,7 +162,7 @@ def link_kind(url, seed, explicit=False):
     return None
 
 
-def parse_xml(payload, url, seed):
+def parse_xml(payload, url, seed, metadata=None):
     if payload.startswith(b"\x1f\x8b"):
         with gzip.GzipFile(fileobj=io.BytesIO(payload)) as archive:
             payload = archive.read(MAX_BYTES + 1)
@@ -191,6 +194,14 @@ def parse_xml(payload, url, seed):
                                          if entry.findtext(key)), "")
                         if date := timestamp(raw_date):
                             dates[target] = date.date().isoformat()
+                        if metadata is not None:
+                            title = clean_text(entry.findtext("title") or "")
+                            summary = clean_text(entry.findtext("summary") or entry.findtext("description") or "")
+                            author = (entry.findtext("author/name") or entry.findtext("creator")
+                                      or entry.findtext("author"))
+                            tags = tuple(node.get("term") or node.text or "" for node in entry.findall("category"))
+                            if title:
+                                metadata[target] = Metadata(title, dates.get(target), author, summary, tags)
                         break
         for node in tree.findall("link") + tree.findall("./channel/link"):
             if node.get("rel") == "next" and node.get("href"):
@@ -202,7 +213,23 @@ def parse_xml(payload, url, seed):
     return links, dates
 
 
-def parse_html(payload, url, seed, kind):
+def html_metadata(tree):
+    def values(*keys):
+        return [node.get("content") for node in tree.xpath("//head/meta[@content]")
+                if (node.get("name") or node.get("property")) in keys]
+
+    title = next(iter(values("og:title", "twitter:title", "citation_title")), None)
+    title = title or next(iter(tree.xpath("//article//h1/text() | //head/title/text()")), None)
+    if not title:
+        return None
+    date = next(iter(values("article:published_time", "citation_publication_date")), None)
+    author = ", ".join(values("author", "citation_author")) or None
+    summary = next(iter(values("og:description", "description")), None)
+    tags = tuple(values("article:tag"))
+    return Metadata(title, date, author, summary, tags)
+
+
+def parse_html(payload, url, seed, kind, *, metadata_only=False):
     tree = html.fromstring(payload)
     path = urlsplit(url).path
     if kind in {"article", "candidate"} and SKIP_PATH.search(path):
@@ -219,6 +246,11 @@ def parse_html(payload, url, seed, kind):
     if kind == "candidate" and primary.rstrip("/") == seed.rstrip("/"):
         return Page(url)
     if kind == "article" or (kind == "candidate" and (typed_article or DATED_PATH.search(path))):
+        if metadata_only:
+            item = html_metadata(tree)
+            if item:
+                return Page(primary, metadata={primary: item})
+            return Page(url, status="error", error="Article title unavailable")
         metadata = tree.xpath('//script[@type="application/ld+json"]/text()')
         if any(re.search(r'"isAccessibleForFree"\s*:\s*(?:false|"false")', value, re.I) for value in metadata):
             return Page(url, status="error", error="Publisher marked the article as subscriber-only")
@@ -260,7 +292,7 @@ def parse_html(payload, url, seed, kind):
     return Page(primary, links)
 
 
-def crawl_page(row, source, robots):
+def crawl_page(row, source, robots, *, metadata_only=False):
     url, kind = row["url"], row["kind"]
     try:
         policy = robots.get(url)
@@ -271,10 +303,11 @@ def crawl_page(row, source, robots):
         if payload is None:
             return Page(current, status="not_modified")
         if kind in {"feed", "sitemap"} or payload.lstrip().startswith((b"<?xml", b"<rss", b"<feed")):
-            links, dates = parse_xml(payload, current, source["url"])
-            result = Page(current, links, dates=dates)
+            metadata = {} if metadata_only else None
+            links, dates = parse_xml(payload, current, source["url"], metadata)
+            result = Page(current, links, dates=dates, metadata=metadata or {})
         else:
-            result = parse_html(payload, current, source["url"], kind)
+            result = parse_html(payload, current, source["url"], kind, metadata_only=metadata_only)
         if kind == "seed":
             parts = urlsplit(current)
             advertised = robots.get(current).site_maps() or [f"{parts.scheme}://{parts.netloc}/sitemap.xml"]
@@ -288,7 +321,7 @@ def crawl_page(row, source, robots):
         return Page(url, status="error", error=f"{type(error).__name__}: {error}"[:300])
 
 
-def harvest(db, sources, configured_feeds, pages_per_source, force, now):
+def harvest(db, sources, configured_feeds, pages_per_source, force, now, *, metadata_only=False):
     sources = {source["id"]: source for source in sources}
     policies = {key: Robots() for key in sources}
     visited = {key: set() for key in sources}
@@ -308,7 +341,8 @@ def harvest(db, sources, configured_feeds, pages_per_source, force, now):
                 rows.extend(store.due_pages(db, key, now, 1, visited[key], archive_turn=slot % 3 == 2))
             if not rows:
                 break
-            futures = [pool.submit(crawl_page, row, sources[row["source"]], policies[row["source"]])
+            crawl_options = {"metadata_only": True} if metadata_only else {}
+            futures = [pool.submit(crawl_page, row, sources[row["source"]], policies[row["source"]], **crawl_options)
                        for row in rows]
             for row, future in zip(rows, futures):
                 key = row["source"]
@@ -317,6 +351,19 @@ def harvest(db, sources, configured_feeds, pages_per_source, force, now):
                 with db:
                     store.enqueue(db, key, result.links.items(), result.dates)
                     kind = row["kind"]
+                    for url, item in result.metadata.items():
+                        if url == result.url and kind in {"candidate", "article"}:
+                            # Feed fields are the stable first choice. Pages can fill gaps.
+                            existing = db.execute("SELECT * FROM article_metadata WHERE source=? AND url=?",
+                                                  (key, url)).fetchone()
+                            if existing:
+                                item = Metadata(existing["title"] or item.title,
+                                                existing["published"] or item.published,
+                                                existing["author"] or item.author,
+                                                existing["summary"] or item.summary,
+                                                tuple(json.loads(existing["tags"])) if existing["tags"] else item.tags)
+                            kind = "article"
+                        record_metadata(db, key, url, item, now)
                     if result.article:
                         article = result.article
                         if row["published"]:
