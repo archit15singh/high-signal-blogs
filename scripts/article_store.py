@@ -43,6 +43,27 @@ CREATE TABLE IF NOT EXISTS scores (
     scored REAL NOT NULL,
     PRIMARY KEY (hash, version, model)
 );
+CREATE TABLE IF NOT EXISTS article_metadata (
+    source TEXT NOT NULL,
+    url TEXT NOT NULL,
+    title TEXT NOT NULL,
+    published TEXT,
+    author TEXT,
+    summary TEXT,
+    tags TEXT,
+    discovered REAL NOT NULL,
+    changed REAL NOT NULL,
+    PRIMARY KEY (source, url)
+);
+CREATE TABLE IF NOT EXISTS metadata_scores (
+    fingerprint TEXT NOT NULL,
+    version TEXT NOT NULL,
+    model TEXT NOT NULL,
+    priority INTEGER NOT NULL,
+    rationale TEXT NOT NULL,
+    scored REAL NOT NULL,
+    PRIMARY KEY (fingerprint, version, model)
+);
 CREATE TABLE IF NOT EXISTS settings (
     name TEXT PRIMARY KEY,
     value REAL NOT NULL

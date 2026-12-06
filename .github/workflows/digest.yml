@@ -1,7 +1,5 @@
 name: Reading digest
 on:
-  schedule:
-    - cron: '37 5 * * *'
   workflow_dispatch:
 permissions:
   contents: read

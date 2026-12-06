@@ -82,12 +82,17 @@ def validate(raw, batch):
 
 def codex_score(batch, *, binary, model, instructions, timeout):
     data = [{"id": row["hash"], "title": row["title"][:400], "text": excerpt(row["text"])} for row in batch]
-    prompt = instructions + "\nArticle data (JSON):\n" + json.dumps(data, ensure_ascii=False)
+    return run_codex(data, schema(), lambda raw: validate(raw, batch), binary=binary, model=model,
+                     instructions=instructions, timeout=timeout)
+
+
+def run_codex(data, output_schema, decode, *, binary, model, instructions, timeout):
+    prompt = instructions + "\nArticle data (JSON):\n" + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     with TemporaryDirectory(prefix="high-signal-codex-") as directory:
         working = Path(directory)
         schema_file = working / "score-schema.json"
         output = working / "response.json"
-        schema_file.write_text(json.dumps(schema()), encoding="utf-8")
+        schema_file.write_text(json.dumps(output_schema), encoding="utf-8")
         args = [binary, "exec", "--ignore-user-config", "--ephemeral", "--skip-git-repo-check",
                 "--sandbox", "read-only", "-c", 'web_search="disabled"',
                 "-c", 'model_reasoning_effort="low"', "--model", model, "--json",
@@ -114,7 +119,7 @@ def codex_score(batch, *, binary, model, instructions, timeout):
         if result.returncode or not output.is_file():
             return None, usage, f"Codex exited with status {result.returncode} without a usable result"
         try:
-            return validate(output.read_text(encoding="utf-8"), batch), usage, None
+            return decode(output.read_text(encoding="utf-8")), usage, None
         except (KeyError, TypeError, ValueError, OSError) as error:
             return None, usage, f"Invalid Codex result: {error}"
 
@@ -122,6 +127,11 @@ def codex_score(batch, *, binary, model, instructions, timeout):
 def score_pending(db, *, model, version, instructions, sources, cap, batch_size, timeout,
                   binary="codex", scorer=codex_score, changed_since=0):
     rows = store.pending(db, version, model, sources, cap, changed_since)
+    return score_rows(db, rows, model=model, version=version, instructions=instructions, batch_size=batch_size,
+                      timeout=timeout, binary=binary, scorer=scorer, save=store.save_scores)
+
+
+def score_rows(db, rows, *, model, version, instructions, batch_size, timeout, binary, scorer, save):
     totals = dict.fromkeys(USAGE_FIELDS, 0)
     if not rows:
         return {"scored": 0, "model_calls": 0, **totals}, None
@@ -145,7 +155,7 @@ def score_pending(db, *, model, version, instructions, sources, cap, batch_size,
                 WHERE id = ?
             """, (*totals.values(), run_id))
             if records is not None:
-                store.save_scores(db, version, model, records, time.time())
+                save(db, version, model, records, time.time())
                 scored += len(records)
         if error:
             break

@@ -171,8 +171,9 @@ function renderArticleIndex(snapshot, catalog, pilot = false) {
   coverage.hidden = false;
   const checked = snapshot.coverage.filter((entry) => entry.checked || entry.failed).length;
   const date = snapshot.generated_at.slice(0, 10);
+  const pending = snapshot.metadata_pending ? ` ${snapshot.metadata_pending} articles await metadata scoring.` : '';
   byId('article-index-status').textContent =
-    `${pilot ? 'Pilot snapshot. ' : ''}${snapshot.articles.length} ranked articles. ${checked} of ${snapshot.coverage.length} publications checked by ${date} UTC.`;
+    `${pilot ? 'Pilot snapshot. ' : ''}${snapshot.articles.length} ranked articles. ${checked} of ${snapshot.coverage.length} publications checked by ${date} UTC.${pending}`;
   for (const [id, name] of categories) category.add(new Option(name, id));
   coverage.querySelector('ul').replaceChildren(...snapshot.coverage.map((entry) =>
     make('li', `${entry.source} · ${entry.discovered} articles found · ${entry.scored} ranked · ${entry.queued} URLs queued · ${entry.failed} unavailable`)));
@@ -180,7 +181,7 @@ function renderArticleIndex(snapshot, catalog, pilot = false) {
   function render() {
     const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const items = snapshot.articles.filter((article) => {
-      const text = [article.title, article.rationale, article.source, ...article.publications.map(({name}) => name),
+      const text = [article.title, article.rationale, article.author, article.source, ...article.publications.map(({name}) => name),
         ...article.categories.map((id) => categories.get(id))].join(' ').toLowerCase();
       return (!category.value || article.categories.includes(category.value))
         && (!windowControl.value || Date.parse(article.discovered) >= start)
@@ -195,11 +196,16 @@ function renderArticleIndex(snapshot, catalog, pilot = false) {
       rank.setAttribute('aria-hidden', 'true');
       const main = make('div');
       main.append(link(article.title, article.url), make('p', [
-        article.source, article.published, ...article.categories.map((id) => categories.get(id)),
+        article.source, article.author, article.published,
+        article.score_basis === 'metadata' ? 'Metadata estimate' : 'Full-text review',
+        ...article.categories.map((id) => categories.get(id)),
       ].filter(Boolean).join(' · '), 'muted'), make('p', article.rationale));
       const details = make('details');
-      details.append(make('summary', 'Evidence and application'),
-        make('p', article.evidence), make('p', article.application));
+      if (article.evidence || article.application) {
+        details.append(make('summary', 'Evidence and application'));
+        if (article.evidence) details.append(make('p', article.evidence));
+        if (article.application) details.append(make('p', article.application));
+      }
       if (article.publications.length > 1) {
         const links = make('ul', '', 'source-links');
         for (const publication of article.publications) {
@@ -207,9 +213,10 @@ function renderArticleIndex(snapshot, catalog, pilot = false) {
           entry.append(link(publication.name, publication.url));
           links.append(entry);
         }
+        if (!details.firstChild) details.append(make('summary', 'Publication links'));
         details.append(links);
       }
-      main.append(details);
+      if (details.firstChild) main.append(details);
       const score = make('span', String(article.score), 'score');
       score.setAttribute('aria-label', `${article.score} out of 100`);
       item.append(rank, main, score);
