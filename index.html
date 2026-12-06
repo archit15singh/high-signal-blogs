@@ -12,7 +12,8 @@
   <header class="masthead wrap">
     <a class="brand" href="./">High-Signal Blogs</a>
     <nav aria-label="Sections">
-      <a href="#index">Index</a>
+      <a href="#article-index">Articles</a>
+      <a href="#index">Blogs</a>
       <a href="#portfolio">Portfolio</a>
       <a href="#digest">Digest</a>
       <a href="#methodology">Methodology</a>
@@ -23,6 +24,26 @@
       <h1>High-Signal<br>Blogs<span>.</span></h1>
       <p>A ranked reading index for engineers who want to build better systems, lead technical work and turn what they read into experiments.</p>
     </div>
+    <section id="article-index">
+      <div class="section-head">
+        <h2>Ranked articles</h2>
+        <p id="article-count" aria-live="polite"></p>
+      </div>
+      <p id="article-index-status" role="status">Loading article scores…</p>
+      <div class="filters" id="article-filters" hidden>
+        <label>Search articles <input id="article-search" type="search" placeholder="Title, publication or topic"></label>
+        <label>Article category <select id="article-category"><option value="">All categories</option></select></label>
+        <label>First discovered <select id="article-window">
+          <option value="">Any time</option><option value="7">Past seven days</option>
+        </select></label>
+      </div>
+      <ol id="ranked-articles" class="sources"></ol>
+      <button id="more-articles" type="button" hidden>Show 25 more</button>
+      <details id="article-coverage" hidden>
+        <summary>Crawl coverage by publication</summary>
+        <ul></ul>
+      </details>
+    </section>
     <section id="index">
       <div class="section-head">
         <h2>Reading index</h2>

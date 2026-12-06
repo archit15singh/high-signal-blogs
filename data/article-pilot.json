@@ -1,0 +1,1103 @@
+{
+  "generated_at": "2026-12-06T09:00:42.585689+00:00",
+  "model": "gpt-6-luna",
+  "rubric_version": "dbf6c55e5054e1f6",
+  "articles": [
+    {
+      "title": "Backporting security fixes at scale with Codex",
+      "url": "https://blog.trailofbits.com/2026/11/02/backporting-security-fixes-at-scale-with-codex/",
+      "source": "Trail of Bits",
+      "categories": [
+        "security"
+      ],
+      "publications": [
+        {
+          "name": "Trail of Bits",
+          "url": "https://blog.trailofbits.com/2026/11/02/backporting-security-fixes-at-scale-with-codex/"
+        }
+      ],
+      "published": "2026-11-02",
+      "discovered": "2026-12-06T09:00:10.929837+00:00",
+      "scored": "2026-12-06T09:00:42.585158+00:00",
+      "score": 77.0,
+      "dimensions": {
+        "depth": 4,
+        "applicability": 4,
+        "originality": 3,
+        "rigor": 3,
+        "compounding": 5,
+        "signal": 4
+      },
+      "rationale": "Explains the neglected cost of backporting security fixes and describes an AI-assisted workflow that keeps patch review and submission with engineers. The operational framing is useful, though the account is from the project team and the supplied text does not independently validate the reported results.",
+      "evidence": "The article reports 149 kernel CVE fixes and gives branch-level and distribution-level counts, while noting that the counts are imperfect and package findings are not individually source-confirmed. It also explicitly says regression testing and maintainer acceptance remain necessary.",
+      "application": "Select a small batch of known stable-branch fixes, have the agent prepare patches and validation evidence, and require human review plus regression testing before proposing them to maintainers."
+    },
+    {
+      "title": "Probing DNS at Cloudflare",
+      "url": "https://blog.cloudflare.com/probing-dns-at-cloudflare/",
+      "source": "Cloudflare",
+      "categories": [
+        "company"
+      ],
+      "publications": [
+        {
+          "name": "Cloudflare",
+          "url": "https://blog.cloudflare.com/probing-dns-at-cloudflare/"
+        }
+      ],
+      "published": "2026-11-23",
+      "discovered": "2026-12-06T09:00:09.906894+00:00",
+      "scored": "2026-12-06T09:00:42.585158+00:00",
+      "score": 74.0,
+      "dimensions": {
+        "depth": 4,
+        "applicability": 4,
+        "originality": 3,
+        "rigor": 3,
+        "compounding": 4,
+        "signal": 4
+      },
+      "rationale": "Shows how a modular end-to-end test runner can extend from HTTP to DNS and feed real edge observations into release decisions. The design is concrete and transferable, though most operational claims come from the authors’ account.",
+      "evidence": "The prose specifies the probe’s timestamped TXT record, authoritative and recursive resolver checks, freshness thresholds, and use of SLOs to halt or roll back releases. It gives no measured false-positive rate, detection history, or threshold-calibration method.",
+      "application": "Adapt the probe pattern for one critical DNS change: measure propagation from multiple regions, set freshness objectives from customer needs, and trial the signal as a canary gate before making it automatic."
+    },
+    {
+      "title": "The power of two random choices",
+      "url": "https://brooker.co.za/blog/2012/01/17/two-random.html",
+      "source": "Marc Brooker",
+      "categories": [
+        "systems"
+      ],
+      "publications": [
+        {
+          "name": "Marc Brooker",
+          "url": "https://brooker.co.za/blog/2012/01/17/two-random.html"
+        }
+      ],
+      "published": "2012-01-17",
+      "discovered": "2026-12-06T09:00:09.906724+00:00",
+      "scored": "2026-12-06T09:00:42.585158+00:00",
+      "score": 74.0,
+      "dimensions": {
+        "depth": 4,
+        "applicability": 4,
+        "originality": 3,
+        "rigor": 3,
+        "compounding": 4,
+        "signal": 4
+      },
+      "rationale": "Explains why stale load estimates trigger herding and why sampling two candidates can limit it, with a useful comparison across strategies. The underlying idea is established research, while the article’s contribution is connecting it to distributed client-side balancing.",
+      "evidence": "A simple 10-server simulation compares random, best-known, and best-of-two/three choices across refresh intervals. Its parameters and headline results are described, but the supplied text omits the plotted data and does not establish how representative the model is.",
+      "application": "In a staging load test, vary cache refresh delay and request heterogeneity; compare queue latency and throughput for random selection, choosing the apparent best host, and choosing the better of two random hosts."
+    },
+    {
+      "title": "Rahul Vohra Shares Superhuman's Product Market Fit Framework",
+      "url": "https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit/",
+      "source": "First Round Review",
+      "categories": [
+        "strategy"
+      ],
+      "publications": [
+        {
+          "name": "First Round Review",
+          "url": "https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit/"
+        }
+      ],
+      "published": "2018-11-13",
+      "discovered": "2026-12-06T09:00:10.929143+00:00",
+      "scored": "2026-12-06T09:00:42.585158+00:00",
+      "score": 65.0,
+      "dimensions": {
+        "depth": 3,
+        "applicability": 4,
+        "originality": 3,
+        "rigor": 2,
+        "compounding": 4,
+        "signal": 3
+      },
+      "rationale": "Offers a practical loop for surveying users, identifying a core customer segment, and splitting roadmap work between strengthening valued benefits and removing adoption barriers. Its main limitation is treating one survey score as a strong proxy for product-market fit.",
+      "evidence": "The author reports a rise in the “very disappointed” response from 22% to 58% over three quarters, alongside segmentation and roadmap changes. The excerpt has gaps and provides no sample sizes, survey response rates, or controls that would connect the changes causally to the score.",
+      "application": "Run the survey with a defined cohort, record response and sampling details, segment by use case, and compare the score with retention or repeat usage before adopting it as a primary product metric."
+    },
+    {
+      "title": "Having a Blog is like having a GitHub but for think-y jobs — LessWrong",
+      "url": "https://www.lesswrong.com/posts/Z9CB8Hd3fHYFfKqyQ/having-a-blog-is-like-having-a-github-but-for-think-y-jobs",
+      "source": "LessWrong",
+      "categories": [
+        "thinking"
+      ],
+      "publications": [
+        {
+          "name": "LessWrong",
+          "url": "https://www.lesswrong.com/posts/Z9CB8Hd3fHYFfKqyQ/having-a-blog-is-like-having-a-github-but-for-think-y-jobs"
+        }
+      ],
+      "published": "2026-12-06",
+      "discovered": "2026-12-06T09:00:10.929662+00:00",
+      "scored": "2026-12-06T09:00:42.585158+00:00",
+      "score": 57.0,
+      "dimensions": {
+        "depth": 3,
+        "applicability": 3,
+        "originality": 3,
+        "rigor": 2,
+        "compounding": 3,
+        "signal": 3
+      },
+      "rationale": "Presents public writing as a way to reveal how someone thinks and argues, then challenges whether it works as an independent credential by pointing to selection effects in the examples. The exchange surfaces a useful distinction between demonstrating ability and proving hiring value.",
+      "evidence": "The text lists cases where writing preceded a career opportunity and notes that most examples already had strong credentials. It does not compare outcomes for otherwise similar candidates with and without public writing.",
+      "application": "If building a writing portfolio, publish one piece that demonstrates a concrete skill relevant to your target role, then ask reviewers unfamiliar with your résumé what competence they can infer from it."
+    },
+    {
+      "title": "Shaping the industry through independent reproduction of results within our companies",
+      "url": "https://lethain.com/independent-reproduction-of-results/",
+      "source": "Will Larson",
+      "categories": [
+        "leadership"
+      ],
+      "publications": [
+        {
+          "name": "Will Larson",
+          "url": "https://lethain.com/independent-reproduction-of-results/"
+        }
+      ],
+      "published": "2026-11-27",
+      "discovered": "2026-12-06T09:00:09.907066+00:00",
+      "scored": "2026-12-06T09:00:42.585158+00:00",
+      "score": 56.0,
+      "dimensions": {
+        "depth": 2,
+        "applicability": 3,
+        "originality": 3,
+        "rigor": 2,
+        "compounding": 4,
+        "signal": 4
+      },
+      "rationale": "Makes a clear case that engineers outside frontier labs can shape practice by independently reproducing claims under real budget, customer, and operational constraints. The piece is primarily a perspective and agenda rather than a documented reproduction study.",
+      "evidence": "The author contrasts token-heavy experimentation with removing financial and IT barriers to model access at their company, but supplies no adoption figures, experiment design, or before-and-after outcomes.",
+      "application": "Choose one widely repeated AI workflow claim and run a bounded internal trial that records cost, quality, latency, and adoption under your actual access controls; publish the method and limitations."
+    },
+    {
+      "title": "Datasette Agent—an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)",
+      "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+      "source": "Simon Willison",
+      "categories": [
+        "ai"
+      ],
+      "publications": [
+        {
+          "name": "Simon Willison",
+          "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/"
+        }
+      ],
+      "published": "2026-12-05",
+      "discovered": "2026-12-06T09:00:09.906519+00:00",
+      "scored": "2026-12-06T09:00:42.585158+00:00",
+      "score": 9.0,
+      "dimensions": {
+        "depth": 0,
+        "applicability": 1,
+        "originality": 1,
+        "rigor": 0,
+        "compounding": 0,
+        "signal": 1
+      },
+      "rationale": "This short announcement describes a demo of a SQLite data-analysis assistant and chart annotations, but supplies too little detail to assess its design, performance, or broader value.",
+      "evidence": "It identifies a video, preview instance, sign-in method, and example chart annotation. No data, evaluation, workflow details, or results are included.",
+      "application": "Try the preview on a small, known SQLite dataset and check whether its analysis and chart annotations match independently verified queries."
+    }
+  ],
+  "coverage": [
+    {
+      "source": "Anthropic Engineering",
+      "category": "ai",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Simon Willison",
+      "category": "ai",
+      "checked": 1,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 1,
+      "scored": 1
+    },
+    {
+      "source": "Hamel Husain",
+      "category": "ai",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Chip Huyen",
+      "category": "ai",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Lil’Log",
+      "category": "ai",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Eugene Yan",
+      "category": "ai",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "OpenAI Research",
+      "category": "ai",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Shreya Shankar",
+      "category": "ai",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Latent Space",
+      "category": "ai",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Ahead of AI",
+      "category": "ai",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Interconnects",
+      "category": "ai",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Hugging Face",
+      "category": "ai",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Google DeepMind",
+      "category": "ai",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "NVIDIA Technical Blog",
+      "category": "ai",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Transformer Circuits",
+      "category": "ai",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Amazon Builders’ Library",
+      "category": "systems",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Marc Brooker",
+      "category": "systems",
+      "checked": 1,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 1,
+      "scored": 1
+    },
+    {
+      "source": "Martin Kleppmann",
+      "category": "systems",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Martin Fowler",
+      "category": "systems",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Dan Luu",
+      "category": "systems",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Jepsen",
+      "category": "systems",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Murat Demirbas",
+      "category": "systems",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Jack Vanlightly",
+      "category": "systems",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Brendan Gregg",
+      "category": "systems",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "The Morning Paper",
+      "category": "systems",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "TigerBeetle",
+      "category": "systems",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Phil Eaton",
+      "category": "systems",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Julia Evans",
+      "category": "systems",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Arpit Bhayani",
+      "category": "systems",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "All Things Distributed",
+      "category": "systems",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Cloudflare",
+      "category": "company",
+      "checked": 1,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 1,
+      "scored": 1
+    },
+    {
+      "source": "Netflix",
+      "category": "company",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Stripe",
+      "category": "company",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Meta Engineering",
+      "category": "company",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Uber Engineering",
+      "category": "company",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Databricks",
+      "category": "company",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Google Research",
+      "category": "company",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Discord Engineering",
+      "category": "company",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "GitHub Engineering",
+      "category": "company",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Temporal",
+      "category": "company",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Confluent",
+      "category": "company",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Slack Engineering",
+      "category": "company",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Dropbox Tech",
+      "category": "company",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Airbnb Engineering",
+      "category": "company",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Spotify Engineering",
+      "category": "company",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Will Larson",
+      "category": "leadership",
+      "checked": 1,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 1,
+      "scored": 1
+    },
+    {
+      "source": "StaffEng",
+      "category": "leadership",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Charity Majors",
+      "category": "leadership",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "The Pragmatic Engineer",
+      "category": "leadership",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Camille Fournier",
+      "category": "leadership",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Tanya Reilly",
+      "category": "leadership",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "LeadDev",
+      "category": "leadership",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "John Cutler",
+      "category": "leadership",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Rands in Repose",
+      "category": "leadership",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "The Engineering Manager",
+      "category": "leadership",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Lara Hogan",
+      "category": "leadership",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Joel on Software",
+      "category": "leadership",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Paul Graham",
+      "category": "strategy",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Stratechery",
+      "category": "strategy",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "First Round Review",
+      "category": "strategy",
+      "checked": 1,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 1,
+      "scored": 1
+    },
+    {
+      "source": "Lenny’s Newsletter",
+      "category": "strategy",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Y Combinator Library",
+      "category": "strategy",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "a16z",
+      "category": "strategy",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "NFX",
+      "category": "strategy",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Silicon Valley Product Group",
+      "category": "strategy",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Andrew Chen",
+      "category": "strategy",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Bessemer Atlas",
+      "category": "strategy",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Reforge",
+      "category": "strategy",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Seth Godin",
+      "category": "strategy",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Steve Blank",
+      "category": "strategy",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Brian Balfour",
+      "category": "strategy",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "SaaStr",
+      "category": "strategy",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Donella Meadows",
+      "category": "thinking",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Farnam Street",
+      "category": "thinking",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Michael Nielsen",
+      "category": "thinking",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Gwern",
+      "category": "thinking",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "LessWrong",
+      "category": "thinking",
+      "checked": 1,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 1,
+      "scored": 1
+    },
+    {
+      "source": "Andy Matuschak",
+      "category": "thinking",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Ness Labs",
+      "category": "thinking",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "James Clear",
+      "category": "thinking",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Scott H Young",
+      "category": "thinking",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Wait But Why",
+      "category": "thinking",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "The Marginalian",
+      "category": "thinking",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Overcoming Bias",
+      "category": "thinking",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Marginal Revolution",
+      "category": "thinking",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Cal Newport",
+      "category": "thinking",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Distill",
+      "category": "thinking",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Google Project Zero",
+      "category": "security",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Trail of Bits",
+      "category": "security",
+      "checked": 1,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 1,
+      "scored": 1
+    },
+    {
+      "source": "SpecterOps",
+      "category": "security",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Elastic Security Labs",
+      "category": "security",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "PortSwigger Research",
+      "category": "security",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Red Canary",
+      "category": "security",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Google Cloud Threat Intelligence",
+      "category": "security",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Microsoft Security",
+      "category": "security",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "NCC Group Research",
+      "category": "security",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Schneier on Security",
+      "category": "security",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Cryptographic Engineering",
+      "category": "security",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    },
+    {
+      "source": "Unit 42",
+      "category": "security",
+      "checked": 0,
+      "queued": 0,
+      "failed": 0,
+      "discovered": 0,
+      "scored": 0
+    }
+  ]
+}
