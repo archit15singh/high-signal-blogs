@@ -25,7 +25,7 @@ class ArticlePipelineTests(unittest.TestCase):
         self.sources = [{"id": "one", "name": "One", "url": "https://one.example/blog/"}]
         self.base = self.sources[0]["url"]
 
-    def score(self, cap=20, batch_size=5, fail=False):
+    def score(self, cap=20, batch_size=5, fail=False, changed_since=0):
         def scorer(batch, **_):
             self.calls.append([row["hash"] for row in batch])
             if fail and len(self.calls) == 2:
@@ -33,7 +33,8 @@ class ArticlePipelineTests(unittest.TestCase):
             return [model_result(row) for row in batch], {"input_tokens": 10}, None
 
         return score_pending(self.db, model="fixture-model", version="test-v1", instructions="",
-                             sources=["one"], cap=cap, batch_size=batch_size, timeout=10, scorer=scorer)
+                             sources=["one"], cap=cap, batch_size=batch_size, timeout=10, scorer=scorer,
+                             changed_since=changed_since)
 
     def test_next_refresh_scores_only_the_edited_version_and_new_body(self):
         contents = {"one": "Original body", "two": "Second body"}
@@ -90,6 +91,29 @@ class ArticlePipelineTests(unittest.TestCase):
         final, _ = self.score()
         self.assertEqual((final["scored"], final["model_calls"]), (1, 1))
         self.assertFalse(set(self.calls[0]) & set(self.calls[2]))
+
+    def test_refresh_carries_new_work_without_drawing_from_the_backfill(self):
+        with self.db:
+            store.save_article(self.db, "one", self.base + "archived",
+                               Article("Archived item", "Still unscored from backfill", None), 1)
+            store.save_article(self.db, "one", self.base + "edited",
+                               Article("Old original", "A previously discovered version", None), 2)
+        since = store.refresh_baseline(self.db, 10)
+        with self.db:
+            store.save_article(self.db, "one", self.base + "edited",
+                               Article("Edited", "A material edit", None), 11)
+            store.save_article(self.db, "one", self.base + "new",
+                               Article("New", "An article first seen by the refresh", None), 11)
+        first, _ = self.score(cap=1, changed_since=since)
+        self.assertEqual(first["scored"], 1)
+        self.assertEqual(store.refresh_baseline(self.db, 20), 10)
+        second, _ = self.score(changed_since=since)
+        self.assertEqual(second["scored"], 1)
+        replay, _ = self.score(changed_since=since)
+        self.assertEqual(replay["model_calls"], 0)
+        backfill, _ = self.score()
+        self.assertEqual(backfill["scored"], 1)
+        self.assertEqual(self.calls[-1], [store.content_hash("Still unscored from backfill")])
 
     def test_feed_promotes_archive_candidates_and_prefers_recent_posts(self):
         with self.db:

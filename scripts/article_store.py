@@ -43,6 +43,10 @@ CREATE TABLE IF NOT EXISTS scores (
     scored REAL NOT NULL,
     PRIMARY KEY (hash, version, model)
 );
+CREATE TABLE IF NOT EXISTS settings (
+    name TEXT PRIMARY KEY,
+    value REAL NOT NULL
+);
 CREATE TABLE IF NOT EXISTS ranking_runs (
     id INTEGER PRIMARY KEY,
     model TEXT NOT NULL,
@@ -121,7 +125,13 @@ def save_article(db, source, url, article, now):
     return digest
 
 
-def pending(db, version, model, source_ids, limit):
+def refresh_baseline(db, now):
+    with db:
+        db.execute("INSERT OR IGNORE INTO settings VALUES ('refresh_since', ?)", (now,))
+    return db.execute("SELECT value FROM settings WHERE name = 'refresh_since'").fetchone()["value"]
+
+
+def pending(db, version, model, source_ids, limit, changed_since=0):
     if not limit:
         return []
     source_filter = ", ".join("?" for _ in source_ids)
@@ -131,14 +141,14 @@ def pending(db, version, model, source_ids, limit):
                    ROW_NUMBER() OVER (PARTITION BY a.hash ORDER BY a.discovered, a.url, a.source) AS copy
             FROM articles a
             LEFT JOIN scores s ON s.hash = a.hash AND s.version = ? AND s.model = ?
-            WHERE s.hash IS NULL AND a.source IN ({source_filter})
+            WHERE s.hash IS NULL AND a.changed >= ? AND a.source IN ({source_filter})
         ), fair_queue AS (
             SELECT *, ROW_NUMBER() OVER (PARTITION BY source ORDER BY published DESC, discovered, hash) AS position
             FROM choices WHERE copy = 1
         )
         SELECT fair_queue.*, bodies.text FROM fair_queue JOIN bodies USING (hash)
         ORDER BY position, source LIMIT ?
-    """, (version, model, *source_ids, limit)).fetchall()
+    """, (version, model, changed_since, *source_ids, limit)).fetchall()
 
 
 def save_scores(db, version, model, rows, now):

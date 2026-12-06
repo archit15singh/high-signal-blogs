@@ -120,8 +120,8 @@ def codex_score(batch, *, binary, model, instructions, timeout):
 
 
 def score_pending(db, *, model, version, instructions, sources, cap, batch_size, timeout,
-                  binary="codex", scorer=codex_score):
-    rows = store.pending(db, version, model, sources, cap)
+                  binary="codex", scorer=codex_score, changed_since=0):
+    rows = store.pending(db, version, model, sources, cap, changed_since)
     totals = dict.fromkeys(USAGE_FIELDS, 0)
     if not rows:
         return {"scored": 0, "model_calls": 0, **totals}, None

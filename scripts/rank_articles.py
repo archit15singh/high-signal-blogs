@@ -33,6 +33,8 @@ def main():
     parser.add_argument("--codex-timeout", type=int, default=180)
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--codex", default="codex", help="Codex CLI executable")
+    parser.add_argument("--refresh", action="store_true",
+                        help="score discoveries and edits after the first refresh began; skip older backlog")
     parser.add_argument("--skip-crawl", action="store_true", help="resume scoring or export stored results")
     parser.add_argument("--recheck", action="store_true", help="make known pages eligible before their next due date")
     args = parser.parse_args()
@@ -53,13 +55,15 @@ def main():
             print("Another article index run is using this database.", file=sys.stderr)
             return 1
         with closing(store.connect(args.db)) as db:
+            now = time.time()
+            since = store.refresh_baseline(db, now) if args.refresh else 0
             crawl = {} if args.skip_crawl else harvest(db, [known_sources[key] for key in source_ids],
                                                        configured_feeds, args.pages_per_source,
-                                                       args.recheck, time.time())
+                                                       args.recheck, now)
             print(json.dumps({"crawl": crawl}, sort_keys=True), flush=True)
             summary, error = score_pending(db, model=args.model, version=version, instructions=banner,
                                            sources=source_ids, cap=args.max_articles, batch_size=args.batch_size,
-                                           timeout=args.codex_timeout, binary=args.codex)
+                                           timeout=args.codex_timeout, binary=args.codex, changed_since=since)
             snapshot = store.export(db, catalog, weights, version, args.model, time.time(), iso_time)
             write_snapshot(args.output, snapshot)
             print(json.dumps({**summary, "ranked_total": len(snapshot["articles"]),

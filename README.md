@@ -32,15 +32,15 @@ codex login status
 
 For the historical backfill, repeat the discovery command until the queue has been worked through. Increase `--pages-per-source` for a larger allowance per crawl and repeat `--source ID` to work on specific blogs. A scoring run processes up to the explicitly specified `--max-articles`. It stops on the first scoring error and retains scores from completed batches. Review the call and token counters before raising that cap.
 
-For a weekly refresh, use the same command with both limits and **the same database**. For example, a seven-article weekly allowance would use:
+For a weekly refresh, use `--refresh` with both limits and **the same database**. The first refresh stores a baseline before fetching. Future refreshes can finish queued discoveries and changed articles since that baseline. Older unscored work stays in the backfill queue. For example, a seven-article weekly allowance would use:
 
 ```sh
-.venv/bin/python -m scripts.rank_articles --pages-per-source 8 --max-articles 7
+.venv/bin/python -m scripts.rank_articles --refresh --pages-per-source 8 --max-articles 7
 ```
 
 Run that command on a machine with Codex authentication. For macOS scheduling, use a LaunchAgent with the project directory as `WorkingDirectory`, absolute paths for Python and `--codex`, and a weekly `StartCalendarInterval`. The CLI writes a JSON run receipt to stdout. Retain the database at `~/.local/state/high-signal-blogs/articles.sqlite3` or pass an explicit `--db`. The export lives in `data/article-index.json`. Only the export belongs in a public deployment.
 
-Use `--recheck` to make known URLs immediately eligible for a bounded pass. Old articles are normally revisited less often than feeds and archives. The article cap applies to all unscored versions, so a refresh can also work through the historical backlog after new discoveries.
+Use `--recheck` to make known URLs immediately eligible for a bounded pass. Old articles are normally revisited less often than feeds and archives. Use a run without `--refresh` to continue the historical backfill.
 
 ## How article discovery and scoring work
 
